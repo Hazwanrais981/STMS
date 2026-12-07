@@ -58,3 +58,6 @@ server.log
 # Skrip sandbox (mengandungi kredensial - jangan push)
 /scripts/
 /tool-results/
+
+.env
+tool-results/
