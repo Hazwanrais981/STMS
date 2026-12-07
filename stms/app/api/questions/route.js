@@ -11,7 +11,7 @@ export async function POST(req) {
     if (body.jawapanBetul === undefined || body.jawapanBetul === null)
       return fail("Jawapan betul diperlukan.");
     let created;
-    writeDb((db) => {
+    await writeDb((db) => {
       const id = genId(db, "questions", "so");
       created = {
         id,

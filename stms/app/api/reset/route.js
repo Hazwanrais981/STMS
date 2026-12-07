@@ -3,6 +3,6 @@ import { delay, ok } from "@/server/http";
 
 export async function POST() {
   await delay();
-  resetDb();
+  await resetDb();
   return ok({ mesej: "Data demo telah diset semula kepada data asal." });
 }

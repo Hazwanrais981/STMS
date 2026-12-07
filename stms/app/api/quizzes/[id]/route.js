@@ -4,7 +4,7 @@ import { delay, ok, fail } from "@/server/http";
 export async function GET(req, { params }) {
   await delay();
   const { id } = await params;
-  const db = getDb();
+  const db = await getDb();
   const q = db.quizzes.find((x) => x.id === id);
   if (!q) return fail("Kuiz tidak dijumpai.", 404);
   const modul = db.modules.find((m) => m.id === q.moduleId);
@@ -27,7 +27,7 @@ export async function PATCH(req, { params }) {
   try {
     const body = await req.json();
     let updated;
-    writeDb((db) => {
+    await writeDb((db) => {
       const q = db.quizzes.find((x) => x.id === id);
       if (!q) throw new Error("not-found");
       if (body.tajuk !== undefined) q.tajuk = body.tajuk;
@@ -46,7 +46,7 @@ export async function DELETE(req, { params }) {
   await delay();
   const { id } = await params;
   try {
-    writeDb((db) => {
+    await writeDb((db) => {
       const q = db.quizzes.find((x) => x.id === id);
       if (!q) throw new Error("not-found");
       db.quizzes = db.quizzes.filter((x) => x.id !== id);

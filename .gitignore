@@ -52,3 +52,9 @@ prompt
 server.log
 # Skills directory
 /skills/
+# ZCode deployment stage (tidak untuk repo)
+/.zcode-site/
+
+# Skrip sandbox (mengandungi kredensial - jangan push)
+/scripts/
+/tool-results/

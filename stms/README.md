@@ -1,6 +1,6 @@
 # STMS — Sistem Pengurusan Jurulatih Ringkas (Al Amin, Malaysia)
 
-Aplikasi web penuh (frontend + backend REST API + pangkalan data JSON fail) untuk pengurusan kursus latihan AI, jurulatih, bahan bantu mengajar, jadual sesi, kuiz, kehadiran dan peserta.
+Aplikasi web penuh (frontend + backend REST API + pangkalan data) untuk pengurusan kursus latihan AI, jurulatih, bahan bantu mengajar, jadual sesi, kuiz, kehadiran dan peserta.
 
 UI ialah 100% Bahasa Malaysia dengan reka bentuk **glassmorphism** (kad kaca kabur atas latar bergradiyen biru gelap beranimasi), mod gelap/cerah, togol bahasa BM/EN, responsif 360px–1920px.
 
@@ -8,15 +8,17 @@ UI ialah 100% Bahasa Malaysia dengan reka bentuk **glassmorphism** (kad kaca kab
 
 - Next.js 15 (App Router) — React 19, JavaScript
 - Tailwind CSS 3 + lucide-react (ikon) + Recharts (carta)
-- Backend: Route Handlers di `app/api/*` + modul DB JSON fail `server/db.js` (cache ingatan + tulis atomik) dengan data benih deterministik `server/seed.js`
+- Backend: Route Handlers di `app/api/*` + modul DB `server/db.js` (cache ingatan) dengan data benih deterministik `server/seed.js`
+- **Pangkalan data: Supabase Postgres** (projek `ubzbtithqzzahhlbjgyn`) — dicapai melalui REST (PostgREST) dengan kunci publishable; seluruh state disimpan dalam jadual `stms_state` (satu baris jsonb bagi setiap koleksi). Tanpa env Supabase, ia fallback ke fail `data/db.json` tempatan.
 - Setiap endpoint API mengandungi kelewatan tiruan 300–600ms (simulasi rangkaian, mengikut PRD)
-- Tiada pangkalan data luar — semuanya dalam `data/db.json` (dijana semasa akses pertama)
+- Jika env `SUPABASE_URL`/`SUPABASE_ANON_KEY` tidak ditetapkan, sistem beroperasi sepenuhnya atas fail JSON tempatan (sesuai untuk dev luar talian)
 
 ## Cara Menjalankan
 
 ```bash
 cd /home/z/my-project/stms
 npm install        # atau: bun install
+# (pilihan) tetapkan .env.local dengan SUPABASE_URL & SUPABASE_ANON_KEY
 npm run dev -- --hostname 0.0.0.0 --port 3000
 # buka http://localhost:3000
 ```
@@ -58,6 +60,22 @@ data/db.json          Fail pangkalan data (dijana/ditulis oleh pelayan)
 ## Nota
 
 - Sesi demo disimpan dalam `localStorage` (`stms_sesi`); togol tema (`stms_tema`) dan bahasa (`stms_bahasa`).
-- "Set Semula Data Demo" (halaman Tetapan) memanggil `POST /api/reset` dan menjana semula `data/db.json` daripada benih asal.
+- "Set Semula Data Demo" (halaman Tetapan) memanggil `POST /api/reset` dan menjana semula data benih (memadam & menyemai semula jadual `stms_state` di Supabase).
 - Sijil dicetak melalui `window.print()` (pilih "Simpan sebagai PDF").
 - Semua tarikh dipaparkan dalam format DD/MM/YYYY (zon masa Asia/Kuala_Lumpur).
+
+## Integrasi Supabase
+
+Projek Supabase: `https://ubzbtithqzzahhlbjgyn.supabase.co` (jadual `public.stms_state`, 15 koleksi: users, courses, trainers, dst. sebagai jsonb).
+
+Konfigurasi melalui pembolehubah persekitaran (lihat `.env.local`):
+
+```
+SUPABASE_URL=https://ubzbtithqzzahhlbjgyn.supabase.co
+SUPABASE_ANON_KEY=<kunci publishable>
+```
+
+- Capaian dilakukan melalui REST (PostgREST) — tiada pemacu DB diperlukan.
+- RLS diaktifkan dengan dasar terbuka untuk peranan `anon` (sesuai demo; untuk produksi, ketatkan dasar dan gunakan auth).
+- Sambungan terus Postgres (DDL/admin): `aws-0-ap-southeast-2.pooler.supabase.com:5432`, pengguna `postgres.ubzbtithqzzahhlbjgyn` (IPv6 sahaja untuk `db.*.supabase.co`; gunakan pooler untuk IPv4).
+- Untuk memautkan CLI Supabase secara tempatan: `supabase login && supabase init && supabase link --project-ref ubzbtithqzzahhlbjgyn`.

@@ -4,7 +4,7 @@ import { delay, ok, fail } from "@/server/http";
 export async function GET(req, { params }) {
   await delay();
   const { id } = await params;
-  const db = getDb();
+  const db = await getDb();
   const e = db.enrollments.find((x) => x.id === id);
   if (!e) return fail("Pendaftaran tidak dijumpai.", 404);
   const kursus = db.courses.find((c) => c.id === e.courseId);
@@ -18,7 +18,7 @@ export async function PATCH(req, { params }) {
   try {
     const body = await req.json();
     let updated;
-    writeDb((db) => {
+    await writeDb((db) => {
       const e = db.enrollments.find((x) => x.id === id);
       if (!e) throw new Error("not-found");
       if (body.status !== undefined) {
@@ -38,7 +38,7 @@ export async function DELETE(req, { params }) {
   await delay();
   const { id } = await params;
   try {
-    writeDb((db) => {
+    await writeDb((db) => {
       const e = db.enrollments.find((x) => x.id === id);
       if (!e) throw new Error("not-found");
       db.enrollments = db.enrollments.filter((x) => x.id !== id);

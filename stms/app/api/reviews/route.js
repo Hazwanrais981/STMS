@@ -4,7 +4,7 @@ import { delay, ok, fail, getQuery } from "@/server/http";
 export async function GET(req) {
   await delay();
   const { courseId, userId } = getQuery(req);
-  const db = getDb();
+  const db = await getDb();
   let senarai = db.reviews.map((r) => {
     const u = db.users.find((x) => x.id === r.userId);
     return { ...r, namaPeserta: u ? u.nama : "Peserta" };
@@ -21,11 +21,11 @@ export async function POST(req) {
     if (!courseId || !userId || !bintang) return fail("Kursus, pengguna dan bintang diperlukan.");
     const b = Number(bintang);
     if (!(b >= 1 && b <= 5)) return fail("Bintang mesti antara 1 hingga 5.");
-    const db = getDb();
+    const db = await getDb();
     const daftar = db.enrollments.find((e) => e.userId === userId && e.courseId === courseId);
     if (!daftar) return fail("Hanya peserta yang berdaftar boleh memberi penilaian.", 403);
     let created;
-    writeDb((d) => {
+    await writeDb((d) => {
       // satu ulasan bagi setiap (pengguna, kursus) - kemas kini jika sedia ada
       const sedia = d.reviews.find((r) => r.userId === userId && r.courseId === courseId);
       if (sedia) {

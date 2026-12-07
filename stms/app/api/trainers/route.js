@@ -4,7 +4,7 @@ import { delay, ok, fail, getQuery } from "@/server/http";
 export async function GET(req) {
   await delay();
   const { q, kepakaran, page = "1", limit = "6" } = getQuery(req);
-  const db = getDb();
+  const db = await getDb();
   let senarai = db.trainers.map((t) => {
     const user = db.users.find((u) => u.id === t.userId);
     const kursus = db.courses.filter((c) => c.trainerId === t.id);
@@ -41,7 +41,7 @@ export async function POST(req) {
     const body = await req.json();
     if (!body.nama || !(body.kepakaran || []).length) return fail("Nama dan kepakaran diperlukan.");
     let created;
-    writeDb((db) => {
+    await writeDb((db) => {
       const id = genId(db, "trainers", "t");
       created = {
         id,

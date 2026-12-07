@@ -6,7 +6,7 @@ const JENIS_SAH = ["pdf", "video", "slaid", "pautan", "nota"];
 export async function GET(req) {
   await delay();
   const { q, jenis, courseId, lessonId } = getQuery(req);
-  const db = getDb();
+  const db = await getDb();
   let senarai = db.materials.map((b) => {
     const lesson = db.lessons.find((l) => l.id === b.lessonId);
     const modul = lesson ? db.modules.find((m) => m.id === lesson.moduleId) : null;
@@ -40,7 +40,7 @@ export async function POST(req) {
     if (!body.tajuk || !body.jenis) return fail("Tajuk dan jenis bahan diperlukan.");
     if (!JENIS_SAH.includes(body.jenis)) return fail("Jenis bahan tidak sah.");
     let created;
-    writeDb((db) => {
+    await writeDb((db) => {
       const id = genId(db, "materials", "b");
       created = {
         id,

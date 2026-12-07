@@ -7,7 +7,7 @@ export async function PATCH(req, { params }) {
   try {
     const body = await req.json();
     let updated;
-    writeDb((db) => {
+    await writeDb((db) => {
       const s = db.questions.find((x) => x.id === id);
       if (!s) throw new Error("not-found");
       if (body.soalan !== undefined) s.soalan = body.soalan;
@@ -27,7 +27,7 @@ export async function DELETE(req, { params }) {
   await delay();
   const { id } = await params;
   try {
-    writeDb((db) => {
+    await writeDb((db) => {
       const s = db.questions.find((x) => x.id === id);
       if (!s) throw new Error("not-found");
       db.questions = db.questions.filter((x) => x.id !== id);

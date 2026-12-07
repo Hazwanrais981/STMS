@@ -4,7 +4,7 @@ import { delay, ok, fail, getQuery } from "@/server/http";
 export async function GET(req) {
   await delay();
   const { sessionId } = getQuery(req);
-  const db = getDb();
+  const db = await getDb();
   let senarai = db.attendance.map((a) => {
     const u = db.users.find((x) => x.id === a.userId);
     return { ...a, nama: u ? u.nama : "Peserta" };
@@ -19,10 +19,10 @@ export async function POST(req) {
   try {
     const { sessionId, rekod } = await req.json();
     if (!sessionId || !Array.isArray(rekod)) return fail("sessionId dan rekod diperlukan.");
-    const db = getDb();
+    const db = await getDb();
     const sesi = db.sessions.find((s) => s.id === sessionId);
     if (!sesi) return fail("Sesi tidak dijumpai.", 404);
-    writeDb((d) => {
+    await writeDb((d) => {
       d.attendance = d.attendance.filter((a) => a.sessionId !== sessionId);
       for (const r of rekod) {
         if (!["hadir", "tidak hadir", "lewat"].includes(r.status)) continue;

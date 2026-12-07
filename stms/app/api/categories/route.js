@@ -3,6 +3,6 @@ import { delay, ok } from "@/server/http";
 
 export async function GET() {
   await delay();
-  const db = getDb();
+  const db = await getDb();
   return ok(db.categories);
 }

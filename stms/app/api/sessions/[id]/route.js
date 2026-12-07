@@ -5,7 +5,7 @@ import { enrichSession } from "@/server/enrich";
 export async function GET(req, { params }) {
   await delay();
   const { id } = await params;
-  const db = getDb();
+  const db = await getDb();
   const s = db.sessions.find((x) => x.id === id);
   if (!s) return fail("Sesi tidak dijumpai.", 404);
   const sesi = enrichSession(db, s);
@@ -32,7 +32,7 @@ export async function PATCH(req, { params }) {
   try {
     const body = await req.json();
     let updated;
-    writeDb((db) => {
+    await writeDb((db) => {
       const s = db.sessions.find((x) => x.id === id);
       if (!s) throw new Error("not-found");
       ["tarikh", "masaMula", "masaTamat", "lokasi", "trainerId", "courseId"].forEach((k) => {
@@ -52,7 +52,7 @@ export async function DELETE(req, { params }) {
   await delay();
   const { id } = await params;
   try {
-    writeDb((db) => {
+    await writeDb((db) => {
       const s = db.sessions.find((x) => x.id === id);
       if (!s) throw new Error("not-found");
       db.sessions = db.sessions.filter((x) => x.id !== id);

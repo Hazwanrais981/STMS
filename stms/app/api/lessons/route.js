@@ -4,7 +4,7 @@ import { delay, ok, fail, getQuery } from "@/server/http";
 export async function GET(req) {
   await delay();
   const { moduleId, courseId } = getQuery(req);
-  const db = getDb();
+  const db = await getDb();
   let senarai = db.lessons;
   if (moduleId) senarai = senarai.filter((l) => l.moduleId === moduleId);
   if (courseId) {
@@ -20,7 +20,7 @@ export async function POST(req) {
     const body = await req.json();
     if (!body.moduleId || !body.tajuk) return fail("Modul dan tajuk pelajaran diperlukan.");
     let created;
-    writeDb((db) => {
+    await writeDb((db) => {
       const id = genId(db, "lessons", "l");
       const susunan =
         db.lessons.filter((l) => l.moduleId === body.moduleId).length + 1;

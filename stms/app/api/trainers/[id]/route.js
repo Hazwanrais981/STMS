@@ -5,7 +5,7 @@ import { enrichCourse } from "@/server/enrich";
 export async function GET(req, { params }) {
   await delay();
   const { id } = await params;
-  const db = getDb();
+  const db = await getDb();
   const t = db.trainers.find((x) => x.id === id);
   if (!t) return fail("Jurulatih tidak dijumpai.", 404);
   const user = db.users.find((u) => u.id === t.userId);
@@ -28,7 +28,7 @@ export async function PATCH(req, { params }) {
   try {
     const body = await req.json();
     let updated;
-    writeDb((db) => {
+    await writeDb((db) => {
       const t = db.trainers.find((x) => x.id === id);
       if (!t) throw new Error("not-found");
       Object.assign(t, {
@@ -51,7 +51,7 @@ export async function DELETE(req, { params }) {
   await delay();
   const { id } = await params;
   try {
-    writeDb((db) => {
+    await writeDb((db) => {
       const idx = db.trainers.findIndex((x) => x.id === id);
       if (idx === -1) throw new Error("not-found");
       db.trainers.splice(idx, 1);

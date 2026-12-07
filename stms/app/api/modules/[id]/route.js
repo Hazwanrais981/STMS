@@ -8,7 +8,7 @@ export async function PATCH(req, { params }) {
   try {
     const body = await req.json();
     let updated, tertibBaru;
-    writeDb((db) => {
+    await writeDb((db) => {
       const m = db.modules.find((x) => x.id === id);
       if (!m) throw new Error("not-found");
       if (body.tajuk) m.tajuk = body.tajuk;
@@ -42,7 +42,7 @@ export async function DELETE(req, { params }) {
   await delay();
   const { id } = await params;
   try {
-    writeDb((db) => {
+    await writeDb((db) => {
       const m = db.modules.find((x) => x.id === id);
       if (!m) throw new Error("not-found");
       const lessonIds = db.lessons.filter((l) => l.moduleId === id).map((l) => l.id);

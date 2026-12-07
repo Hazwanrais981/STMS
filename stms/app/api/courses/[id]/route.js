@@ -5,7 +5,7 @@ import { courseDetail, enrichCourse } from "@/server/enrich";
 export async function GET(req, { params }) {
   await delay();
   const { id } = await params;
-  const db = getDb();
+  const db = await getDb();
   const c = db.courses.find((x) => x.id === id);
   if (!c) return fail("Kursus tidak dijumpai.", 404);
   return ok(courseDetail(db, c));
@@ -17,7 +17,7 @@ export async function PATCH(req, { params }) {
   try {
     const body = await req.json();
     let updated;
-    writeDb((db) => {
+    await writeDb((db) => {
       const c = db.courses.find((x) => x.id === id);
       if (!c) throw new Error("not-found");
       ["tajuk", "penerangan", "categoryId", "tahap", "tempohJam", "trainerId", "status"].forEach(
@@ -28,7 +28,7 @@ export async function PATCH(req, { params }) {
       if (typeof c.tempohJam === "string") c.tempohJam = Number(c.tempohJam) || c.tempohJam;
       updated = c;
     });
-    return ok(enrichCourse(getDb(), updated));
+    return ok(enrichCourse(await getDb(), updated));
   } catch (e) {
     if (e.message === "not-found") return fail("Kursus tidak dijumpai.", 404);
     return fail("Gagal mengemas kini kursus.", 400);
@@ -39,7 +39,7 @@ export async function DELETE(req, { params }) {
   await delay();
   const { id } = await params;
   try {
-    writeDb((db) => {
+    await writeDb((db) => {
       const c = db.courses.find((x) => x.id === id);
       if (!c) throw new Error("not-found");
       const modIds = db.modules.filter((m) => m.courseId === id).map((m) => m.id);

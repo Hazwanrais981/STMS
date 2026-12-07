@@ -1,0 +1,3 @@
+# Konfigurasi Supabase untuk STMS
+# Pautkan CLI tempatan anda: supabase login && supabase link --project-ref ubzbtithqzzahhlbjgyn
+project_id = "ubzbtithqzzahhlbjgyn"

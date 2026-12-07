@@ -4,7 +4,7 @@ import { delay, ok, fail, getQuery } from "@/server/http";
 export async function GET(req) {
   await delay();
   const { userId, courseId, status } = getQuery(req);
-  const db = getDb();
+  const db = await getDb();
   let senarai = db.enrollments.map((e) => {
     const kursus = db.courses.find((c) => c.id === e.courseId);
     return {
@@ -26,7 +26,7 @@ export async function POST(req) {
   try {
     const body = await req.json();
     if (!body.userId || !body.courseId) return fail("Pengguna dan kursus diperlukan.");
-    const db = getDb();
+    const db = await getDb();
     const kursus = db.courses.find((c) => c.id === body.courseId);
     if (!kursus) return fail("Kursus tidak dijumpai.", 404);
     if (kursus.status !== "terbit") return fail("Kursus ini belum diterbitkan.", 400);
@@ -35,7 +35,7 @@ export async function POST(req) {
     );
     if (sediaAda) return fail("Anda telah mendaftar kursus ini.", 409);
     let created;
-    writeDb((d) => {
+    await writeDb((d) => {
       const id = genId(d, "enrollments", "e");
       created = {
         id,

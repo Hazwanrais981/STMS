@@ -5,7 +5,7 @@ import { enrichSession } from "@/server/enrich";
 export async function GET(req) {
   await delay();
   const { courseId, trainerId, userId, bulan } = getQuery(req);
-  const db = getDb();
+  const db = await getDb();
   let senarai = db.sessions.map((s) => enrichSession(db, s));
   if (courseId) senarai = senarai.filter((s) => s.courseId === courseId);
   if (trainerId) senarai = senarai.filter((s) => s.trainerId === trainerId);
@@ -23,11 +23,11 @@ export async function POST(req) {
     const body = await req.json();
     if (!body.courseId || !body.tarikh || !body.masaMula || !body.masaTamat)
       return fail("Kursus, tarikh dan masa diperlukan.");
-    const db = getDb();
+    const db = await getDb();
     const kursus = db.courses.find((c) => c.id === body.courseId);
     if (!kursus) return fail("Kursus tidak dijumpai.", 404);
     let created;
-    writeDb((d) => {
+    await writeDb((d) => {
       const id = genId(d, "sessions", "s");
       created = {
         id,

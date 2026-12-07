@@ -6,7 +6,7 @@ import { enrichSession } from "@/server/enrich";
 export async function GET(req) {
   await delay();
   const { userId } = getQuery(req);
-  const db = getDb();
+  const db = await getDb();
   const hariIni = new Date().toISOString().slice(0, 10);
   const user = userId ? db.users.find((u) => u.id === userId) : null;
   if (!user) return ok({ peranan: "tetamu" });

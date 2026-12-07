@@ -6,7 +6,7 @@ export async function GET(req) {
   await delay();
   const { enrollmentId } = getQuery(req);
   if (!enrollmentId) return fail("enrollmentId diperlukan.");
-  const db = getDb();
+  const db = await getDb();
   const senarai = db.progress.filter((p) => p.enrollmentId === enrollmentId);
   return ok(senarai);
 }
@@ -19,7 +19,7 @@ export async function POST(req) {
     const { enrollmentId, lessonId, selesai } = await req.json();
     if (!enrollmentId || !lessonId) return fail("enrollmentId dan lessonId diperlukan.");
     let enrollment;
-    writeDb((db) => {
+    await writeDb((db) => {
       const e = db.enrollments.find((x) => x.id === enrollmentId);
       if (!e) throw new Error("no-enr");
       const kursus = db.courses.find((c) => c.id === e.courseId);

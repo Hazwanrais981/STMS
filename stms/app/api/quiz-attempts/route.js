@@ -4,7 +4,7 @@ import { delay, ok, fail, getQuery } from "@/server/http";
 export async function GET(req) {
   await delay();
   const { userId, quizId } = getQuery(req);
-  const db = getDb();
+  const db = await getDb();
   let senarai = db.quizAttempts;
   if (userId) senarai = senarai.filter((a) => a.userId === userId);
   if (quizId) senarai = senarai.filter((a) => a.quizId === quizId);
@@ -17,7 +17,7 @@ export async function POST(req) {
   try {
     const { userId, quizId, jawapan } = await req.json();
     if (!userId || !quizId || !jawapan) return fail("userId, quizId dan jawapan diperlukan.");
-    const db = getDb();
+    const db = await getDb();
     const quiz = db.quizzes.find((q) => q.id === quizId);
     if (!quiz) return fail("Kuiz tidak dijumpai.", 404);
     const soalan = db.questions.filter((s) => s.quizId === quizId);
@@ -54,7 +54,7 @@ export async function POST(req) {
     const lulus = markah >= quiz.markahLulus;
 
     let attempt;
-    writeDb((db2) => {
+    await writeDb((db2) => {
       const id = genId(db2, "quizAttempts", "qa");
       attempt = {
         id,

@@ -5,7 +5,7 @@ import { enrichCourse } from "@/server/enrich";
 export async function GET(req) {
   await delay();
   const { q, categoryId, tahap, status, trainerId, sort = "terbaru", page = "1", limit = "12", userId } = getQuery(req);
-  const db = getDb();
+  const db = await getDb();
   let senarai = db.courses.map((c) => enrichCourse(db, c));
   if (q) {
     const s = q.toLowerCase();
@@ -38,7 +38,7 @@ export async function POST(req) {
     const body = await req.json();
     if (!body.tajuk) return fail("Tajuk kursus diperlukan.");
     let created;
-    writeDb((db) => {
+    await writeDb((db) => {
       const id = genId(db, "courses", "c");
       created = {
         id,

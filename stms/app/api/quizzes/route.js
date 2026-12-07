@@ -4,7 +4,7 @@ import { delay, ok, fail, getQuery } from "@/server/http";
 export async function GET(req) {
   await delay();
   const { moduleId, courseId } = getQuery(req);
-  const db = getDb();
+  const db = await getDb();
   let senarai = db.quizzes.map((q) => ({
     ...q,
     jumlahSoalan: db.questions.filter((s) => s.quizId === q.id).length,
@@ -23,7 +23,7 @@ export async function POST(req) {
     const body = await req.json();
     if (!body.moduleId || !body.tajuk) return fail("Modul dan tajuk kuiz diperlukan.");
     let created;
-    writeDb((db) => {
+    await writeDb((db) => {
       const id = genId(db, "quizzes", "qz");
       created = {
         id,
