@@ -1,0 +1,223 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+html.dark {
+  --fg: #eaf2fb;
+  --fg-muted: rgba(234, 242, 251, 0.68);
+  --fg-faint: rgba(234, 242, 251, 0.45);
+  color-scheme: dark;
+}
+
+html.light {
+  --fg: #12263f;
+  --fg-muted: rgba(18, 38, 63, 0.68);
+  --fg-faint: rgba(18, 38, 63, 0.45);
+  color-scheme: light;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  color: var(--fg);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Latar belakang bergradiyen animasi ---------- */
+.app-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(
+    135deg,
+    #081c36 0%,
+    #123156 25%,
+    #1f4e79 50%,
+    #2e6da4 75%,
+    #0e2a4d 100%
+  );
+  background-size: 300% 300%;
+  animation: gradientShift 18s ease infinite;
+}
+
+html.light .app-bg {
+  background: linear-gradient(
+    135deg,
+    #dcecfa 0%,
+    #c3dcf2 25%,
+    #a9cdf0 50%,
+    #8fbce9 75%,
+    #d5e8f8 100%
+  );
+  background-size: 300% 300%;
+  animation: gradientShift 18s ease infinite;
+}
+
+.app-bg-glow {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+      circle at 15% 20%,
+      rgba(46, 109, 164, 0.35),
+      transparent 45%
+    ),
+    radial-gradient(circle at 85% 75%, rgba(31, 157, 85, 0.18), transparent 45%);
+}
+
+/* ---------- Kaca (glassmorphism) ---------- */
+.glass {
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 8px 32px rgba(2, 12, 27, 0.28);
+}
+
+html.light .glass {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(31, 78, 121, 0.16);
+  box-shadow: 0 8px 24px rgba(31, 78, 121, 0.14);
+}
+
+.glass-soft {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+html.light .glass-soft {
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(31, 78, 121, 0.12);
+}
+
+.glass-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.glass-hover:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 36px rgba(2, 12, 27, 0.36);
+}
+html.light .glass-hover:hover {
+  background: rgba(255, 255, 255, 0.75);
+}
+
+/* ---------- Input ---------- */
+/* Diletakkan dalam @layer components supaya utiliti Tailwind (cth. pl-9)
+   mengatasi padding asas dan ikon tidak bertindih dengan teks. */
+@layer components {
+  .glass-input {
+    width: 100%;
+    border-radius: 0.75rem;
+    padding: 0.55rem 0.85rem;
+    font-size: 0.875rem;
+    color: var(--fg);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    outline: none;
+    transition: border 0.15s ease, background 0.15s ease;
+  }
+  html.light .glass-input {
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(31, 78, 121, 0.25);
+  }
+  .glass-input::placeholder {
+    color: var(--fg-faint);
+  }
+  .glass-input:focus {
+    border-color: rgba(120, 180, 230, 0.65);
+    background: rgba(255, 255, 255, 0.14);
+  }
+  html.light .glass-input:focus {
+    border-color: #1f4e79;
+  }
+  select.glass-input option {
+    color: #12263f;
+    background: #fff;
+  }
+}
+
+/* ---------- Skrol bar tersuai ---------- */
+.scroll-halus {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(120, 160, 200, 0.45) transparent;
+}
+.scroll-halus::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scroll-halus::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scroll-halus::-webkit-scrollbar-thumb {
+  background: rgba(120, 160, 200, 0.4);
+  border-radius: 8px;
+}
+.scroll-halus::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 160, 200, 0.65);
+}
+
+/* ---------- Kelas sokongan ---------- */
+.track {
+  background: rgba(255, 255, 255, 0.18);
+}
+html.light .track {
+  background: rgba(31, 78, 121, 0.18);
+}
+.chip-ikon {
+  background: rgba(255, 255, 255, 0.12);
+}
+html.light .chip-ikon {
+  background: rgba(31, 78, 121, 0.12);
+}
+
+/* ---------- Notifikasi toast ---------- */
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.toast-anim {
+  animation: toast-in 0.25s ease both;
+}
+
+/* ---------- Sijil (cetakan) ---------- */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .kawasan-cetak,
+  .kawasan-cetak * {
+    visibility: visible;
+  }
+  .kawasan-cetak {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .app-bg,
+  .app-bg-glow {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+}
