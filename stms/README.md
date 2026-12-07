@@ -68,7 +68,7 @@ data/db.json          Fail pangkalan data (dijana/ditulis oleh pelayan)
 
 | Platform | URL | Nota |
 |---|---|---|
-| Vercel | https://stms-alamin.vercel.app | Deploy produksi; env vars `SUPABASE_URL` & `SUPABASE_ANON_KEY` ditetapkan sebagai Secret |
+| Vercel | https://stms-red.vercel.app | Deploy produksi; env vars `SUPABASE_URL` & `SUPABASE_ANON_KEY` ditetapkan sebagai Secret |
 | ZCode Sites | https://stms-alamin-jb4j.zai-ai.site | Build standalone (`BUILD_STANDALONE=1`) |
 
 Kedua-dua deployment berkongsi satu pangkalan data Supabase yang sama; cache ingatan ber-TTL 30 saat supaya perubahan disegerakkan merentas instance.
