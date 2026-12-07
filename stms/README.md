@@ -64,6 +64,15 @@ data/db.json          Fail pangkalan data (dijana/ditulis oleh pelayan)
 - Sijil dicetak melalui `window.print()` (pilih "Simpan sebagai PDF").
 - Semua tarikh dipaparkan dalam format DD/MM/YYYY (zon masa Asia/Kuala_Lumpur).
 
+## Deployment
+
+| Platform | URL | Nota |
+|---|---|---|
+| Vercel | https://stms-alamin.vercel.app | Deploy produksi; env vars `SUPABASE_URL` & `SUPABASE_ANON_KEY` ditetapkan sebagai Secret |
+| ZCode Sites | https://stms-alamin-jb4j.zai-ai.site | Build standalone (`BUILD_STANDALONE=1`) |
+
+Kedua-dua deployment berkongsi satu pangkalan data Supabase yang sama; cache ingatan ber-TTL 30 saat supaya perubahan disegerakkan merentas instance.
+
 ## Integrasi Supabase
 
 Projek Supabase: `https://ubzbtithqzzahhlbjgyn.supabase.co` (jadual `public.stms_state`, 15 koleksi: users, courses, trainers, dst. sebagai jsonb).

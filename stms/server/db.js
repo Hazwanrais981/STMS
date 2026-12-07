@@ -23,6 +23,10 @@ const DATA_DIR = process.env.DATA_DIR
 const DB_PATH = path.join(DATA_DIR, "db.json");
 
 let cache = null;
+let cacheAt = 0;
+// TTL cache: contoh berbilang (Vercel + ZCode) berkongsi satu Supabase,
+// jadi cache ingatan mesti segar semula secara berkala.
+const TTL_CACHE = 30_000; // 30 saat
 
 function headers(extra = {}) {
   return {
@@ -94,19 +98,26 @@ function loadLocal() {
   return null;
 }
 
-async function load() {
-  if (cache) return cache;
+async function load(fresh = false) {
+  const cacheSegar = cache && Date.now() - cacheAt < TTL_CACHE;
+  if (cache && !fresh && cacheSegar) return cache;
   if (AWAN) {
     try {
       const remote = await loadFromSupabase();
       if (remote) {
         cache = remote;
+        cacheAt = Date.now();
         return remote;
       }
       // Jadual kosong -> jana benih & muat naik ke Supabase.
-      const seed = buildSeed();
-      await save(seed);
-      return seed;
+      if (!cache) {
+        const seed = buildSeed();
+        await save(seed);
+        return seed;
+      }
+      // Muat segar gagal tetapi ada cache basi (boleh jadi jadual baru
+      // dikosongkan oleh instance lain) -> gunakan cache sebagai sandaran.
+      return cache;
     } catch (e) {
       console.error("[STMS] Gagal muat dari Supabase, fallback tempatan:", e.message);
     }
@@ -114,6 +125,7 @@ async function load() {
   const local = loadLocal();
   if (local) {
     cache = local;
+    cacheAt = Date.now();
     return local;
   }
   const seed = buildSeed();
@@ -123,6 +135,7 @@ async function load() {
 
 async function save(data) {
   cache = data;
+  cacheAt = Date.now();
   // Sandaran tempatan sentiasa ditulis (untuk mod tanpa awan / debug).
   try {
     saveLocal(data);
@@ -140,7 +153,9 @@ async function getDb() {
 
 // Mutasi selamat (demo: tanpa kunci, cukup baik)
 async function writeDb(mutator) {
-  const db = await load();
+  // Muat segar dari Supabase dahulu supaya mutasi tidak menulis ganti
+  // perubahan instance lain (read-modify-write).
+  const db = await load(true);
   mutator(db);
   await save(db);
 }
