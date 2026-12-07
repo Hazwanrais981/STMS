@@ -7,7 +7,10 @@ const fs = require("fs");
 const path = require("path");
 const { buildSeed } = require("./seed");
 
-const DATA_DIR = path.join(process.cwd(), "data");
+// Di awan (ZCode Sites), $DATA_DIR satu-satunya lokasi boleh tulis.
+const DATA_DIR = process.env.DATA_DIR
+  ? path.join(process.env.DATA_DIR, "stms-data")
+  : path.join(process.cwd(), "data");
 const DB_PATH = path.join(DATA_DIR, "db.json");
 
 let cache = null;

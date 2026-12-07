@@ -1,0 +1,591 @@
+     1→// =============================================================
+     2→// STMS - Data demo (benih) yang deterministik.
+     3→// Setiap kali "Set Semula Data Demo" dipanggil, data ini dijana
+     4→// semula secara tepat sama.
+     5→// =============================================================
+     6→
+     7→// PRNG deterministik (LCG) supaya data benih sentiasa seragam
+     8→let _seed = 42;
+     9→function rnd() {
+    10→  _seed = (_seed * 1103515245 + 12345) % 2147483648;
+    11→  return _seed / 2147483648;
+    12→}
+    13→function int(min, max) {
+    14→  return Math.floor(rnd() * (max - min + 1)) + min;
+    15→}
+    16→function pick(arr) {
+    17→  return arr[Math.floor(rnd() * arr.length)];
+    18→}
+    19→
+    20→const KATA_LALUAN_DEMO = "Demo@1234";
+    21→
+    22→const NAMA_PESERTA = [
+    23→  ["u4", "Nurul Aisyah", "nurul@alamin.my"],
+    24→  ["u5", "Muhammad Aiman", "aiman@alamin.my"],
+    25→  ["u6", "Aina Sofea", "aina@alamin.my"],
+    26→  ["u7", "Danial Hakim", "danial@alamin.my"],
+    27→  ["u8", "Balqis Nadhirah", "balqis@alamin.my"],
+    28→  ["u9", "Farid Idris", "farid@alamin.my"],
+    29→  ["u10", "Khadijah Yusof", "khadijah@alamin.my"],
+    30→  ["u11", "Ilham Mustaqim", "ilham@alamin.my"],
+    31→  ["u12", "Rayyan Azlan", "rayyan@alamin.my"],
+    32→  ["u13", "Mastura Ismail", "mastura@alamin.my"],
+    33→  ["u14", "Zaid Hamdan", "zaid@alamin.my"],
+    34→  ["u15", "Liyana Amran", "liyana@alamin.my"],
+    35→  ["u16", "Syafiq Roslan", "syafiq@alamin.my"],
+    36→  ["u17", "Husna Mohd Bakar", "husna@alamin.my"],
+    37→  ["u18", "Aqil Najmi", "aqil@alamin.my"],
+    38→  ["u19", "Damia Huda", "damia@alamin.my"],
+    39→  ["u20", "Irfan Fakharuddin", "irfan@alamin.my"],
+    40→  ["u21", "Nabila Azman", "nabila@alamin.my"],
+    41→  ["u22", "Firdaus Rahim", "firdaus@alamin.my"],
+    42→  ["u23", "Intan Soleha", "intan@alamin.my"],
+    43→];
+    44→
+    45→const USERS_ADMIN = [
+    46→  { id: "u1", nama: "Ahmad Farid Osman", emel: "admin@alamin.my", peranan: "Pentadbir", status: "aktif" },
+    47→  { id: "u2", nama: "Faizal Rahman", emel: "jurulatih@alamin.my", peranan: "Jurulatih", status: "aktif" },
+    48→  { id: "u3", nama: "Siti Zahra Mohd Ali", emel: "peserta@alamin.my", peranan: "Peserta", status: "aktif" },
+    49→];
+    50→
+    51→const TRAINERS = [
+    52→  {
+    53→    id: "t1", nama: "Faizal Rahman", userId: "u2",
+    54→    kepakaran: ["Pembelajaran Mesin", "Python", "Sains Data"],
+    55→    bio: "Jurulatih kanan dengan pengalaman industri dan akademik dalam pembelajaran mesin serta sains data. Berminat menjadikan AI mudah difahami oleh semua.",
+    56→    pengalamanTahun: 8,
+    57→    penilaianPurata: 4.8,
+    58→    status: "aktif",
+    59→  },
+    60→  {
+    61→    id: "t2", nama: "Dr. Aisyah Karim", userId: null,
+    62→    kepakaran: ["AI Generatif", "Prompt Engineering", "Etika AI"],
+    63→    bio: "Pakar AI generatif dan etika AI. Menyelia pembangunan garis panduan tadbir urus AI untuk organisasi awam dan swasta Malaysia.",
+    64→    pengalamanTahun: 10,
+    65→    penilaianPurata: 4.9,
+    66→    status: "aktif",
+    67→  },
+    68→  {
+    69→    id: "t3", nama: "Kumaran Raj", userId: null,
+    70→    kepakaran: ["Sains Data", "Visualisasi Data", "Python"],
+    71→    bio: "Sarjana sains data yang menumpukan pada analitik praktikal dan pencerapan data untuk keputusan perniagaan.",
+    72→    pengalamanTahun: 7,
+    73→    penilaianPurata: 4.6,
+    74→    status: "aktif",
+    75→  },
+    76→  {
+    77→    id: "t4", nama: "Prof. Lim Wei Han", userId: null,
+    78→    kepakaran: ["Pembelajaran Mendalam", "Penglihatan Komputer"],
+    79→    bio: "Profesor pembelajaran mendalam dengan 12 tahun pengalaman penyelidikan dalam rangkaian neural, CNN dan transformer.",
+    80→    pengalamanTahun: 12,
+    81→    penilaianPurata: 4.7,
+    82→    status: "aktif",
+    83→  },
+    84→  {
+    85→    id: "t5", nama: "Hafiz Zulkifli", userId: null,
+    86→    kepakaran: ["AI untuk Perniagaan", "Automasi Proses"],
+    87→    bio: "Perunding transformasi digital yang membantu organisasi melaksanakan AI untuk produktiviti pejabat dan automasi.",
+    88→    pengalamanTahun: 6,
+    89→    penilaianPurata: 4.5,
+    90→    status: "aktif",
+    91→  },
+    92→];
+    93→
+    94→const CATEGORIES = [
+    95→  { id: "cat1", nama: "Asas AI", penerangan: "Pengenalan dan konsep asas kecerdasan buatan untuk semua peringkat." },
+    96→  { id: "cat2", nama: "Pembelajaran Mesin", penerangan: "Kursus berkaitan algoritma dan teknik pembelajaran mesin." },
+    97→  { id: "cat3", nama: "AI Generatif & Prompt Engineering", penerangan: "Penggunaan model generatif dan teknik pengarahan (prompt)." },
+    98→  { id: "cat4", nama: "Etika & Tadbir Urus AI", penerangan: "Aspek etika, privasi, dan tadbir urus penggunaan AI." },
+    99→  { id: "cat5", nama: "AI untuk Perniagaan", penerangan: "Penggunaan AI untuk produktiviti dan perniagaan." },
+   100→];
+   101→
+   102→const COURSES = [
+   103→  {
+   104→    id: "c1", tajuk: "Pengenalan Kecerdasan Buatan (AI)", categoryId: "cat1", tahap: "Pemula",
+   105→    tempohJam: 6, trainerId: "t1", status: "terbit", tarikhCipta: "2026-02-10",
+   106→    penerangan: "Kursus pengenalan yang menerangkan apa itu kecerdasan buatan, sejarah perkembangannya, dan bagaimana AI digunakan dalam kehidupan harian di Malaysia.",
+   107→  },
+   108→  {
+   109→    id: "c2", tajuk: "Asas Pembelajaran Mesin (Machine Learning)", categoryId: "cat2", tahap: "Pemula",
+   110→    tempohJam: 10, trainerId: "t1", status: "terbit", tarikhCipta: "2026-02-25",
+   111→    penerangan: "Kursus asas pembelajaran mesin merangkumi pembelajaran terselia dan tidak terselia, penilaian model, serta pengenalan algoritma popular.",
+   112→  },
+   113→  {
+   114→    id: "c3", tajuk: "AI Generatif dan Prompt Engineering", categoryId: "cat3", tahap: "Pertengahan",
+   115→    tempohJam: 8, trainerId: "t2", status: "terbit", tarikhCipta: "2026-03-14",
+   116→    penerangan: "Belajar cara menggunakan model bahasa besar (LLM), menghasilkan prompt yang berkesan dan amalan terbaik AI generatif.",
+   117→  },
+   118→  {
+   119→    id: "c4", tajuk: "Python untuk Sains Data dan AI", categoryId: "cat2", tahap: "Pertengahan",
+   120→    tempohJam: 12, trainerId: "t3", status: "terbit", tarikhCipta: "2026-04-02",
+   121→    penerangan: "Kursus praktikal Python untuk sains data: asas Python, manipulasi data dengan Pandas dan NumPy, serta visualisasi data.",
+   122→  },
+   123→  {
+   124→    id: "c5", tajuk: "Pembelajaran Mendalam (Deep Learning)", categoryId: "cat2", tahap: "Lanjutan",
+   125→    tempohJam: 14, trainerId: "t4", status: "terbit", tarikhCipta: "2026-04-20",
+   126→    penerangan: "Kursus lanjutan rangkaian neural: dari perceptron kepada CNN, RNN dan seni bina Transformer.",
+   127→  },
+   128→  {
+   129→    id: "c6", tajuk: "Etika, Risiko dan Tadbir Urus AI", categoryId: "cat4", tahap: "Pemula",
+   130→    tempohJam: 4, trainerId: "t2", status: "terbit", tarikhCipta: "2026-05-05",
+   131→    penerangan: "Memahami bias dan keadilan dalam AI, privasi dan PDPA 2010, serta rangka kerja tadbir urus AI yang bertanggungjawab.",
+   132→  },
+   133→  {
+   134→    id: "c7", tajuk: "AI untuk Produktiviti Pejabat", categoryId: "cat5", tahap: "Pemula",
+   135→    tempohJam: 5, trainerId: "t5", status: "terbit", tarikhCipta: "2026-05-22",
+   136→    penerangan: "Gunakan AI untuk mengautomasikan tugasan, meringkaskan dokumen dan menganalisis data pejabat dengan selamat.",
+   137→  },
+   138→  {
+   139→    id: "c8", tajuk: "Membina Aplikasi AI dengan API", categoryId: "cat3", tahap: "Lanjutan",
+   140→    tempohJam: 10, trainerId: "t2", status: "draf", tarikhCipta: "2026-06-18",
+   141→    penerangan: "Kursus lanjutan membina aplikasi AI: integrasi API LLM, RAG asas dan penyebaran aplikasi kepada pengguna.",
+   142→  },
+   143→];
+   144→
+   145→const MODULES = [
+   146→  { id: "m1", courseId: "c1", tajuk: "Apa itu AI", susunan: 1 },
+   147→  { id: "m2", courseId: "c1", tajuk: "Sejarah AI", susunan: 2 },
+   148→  { id: "m3", courseId: "c1", tajuk: "AI dalam kehidupan harian", susunan: 3 },
+   149→  { id: "m4", courseId: "c2", tajuk: "Pembelajaran Terselia & Tidak Terselia", susunan: 1 },
+   150→  { id: "m5", courseId: "c2", tajuk: "Penilaian Model", susunan: 2 },
+   151→  { id: "m6", courseId: "c2", tajuk: "Pengenalan Algoritma ML", susunan: 3 },
+   152→  { id: "m7", courseId: "c3", tajuk: "Model Bahasa Besar (LLM)", susunan: 1 },
+   153→  { id: "m8", courseId: "c3", tajuk: "Teknik Prompt", susunan: 2 },
+   154→  { id: "m9", courseId: "c3", tajuk: "Amalan Terbaik Prompt", susunan: 3 },
+   155→  { id: "m10", courseId: "c4", tajuk: "Python Asas", susunan: 1 },
+   156→  { id: "m11", courseId: "c4", tajuk: "Pandas & NumPy", susunan: 2 },
+   157→  { id: "m12", courseId: "c4", tajuk: "Visualisasi Data", susunan: 3 },
+   158→  { id: "m13", courseId: "c5", tajuk: "Rangkaian Neural", susunan: 1 },
+   159→  { id: "m14", courseId: "c5", tajuk: "CNN", susunan: 2 },
+   160→  { id: "m15", courseId: "c5", tajuk: "RNN & Transformer", susunan: 3 },
+   161→  { id: "m16", courseId: "c6", tajuk: "Bias & Keadilan", susunan: 1 },
+   162→  { id: "m17", courseId: "c6", tajuk: "Privasi & PDPA 2010", susunan: 2 },
+   163→  { id: "m18", courseId: "c6", tajuk: "Rangka Kerja Tadbir Urus AI", susunan: 3 },
+   164→  { id: "m19", courseId: "c7", tajuk: "Automasi Tugasan", susunan: 1 },
+   165→  { id: "m20", courseId: "c7", tajuk: "Ringkasan Dokumen", susunan: 2 },
+   166→  { id: "m21", courseId: "c7", tajuk: "Analisis Data dengan AI", susunan: 3 },
+   167→  { id: "m22", courseId: "c8", tajuk: "Integrasi API LLM", susunan: 1 },
+   168→  { id: "m23", courseId: "c8", tajuk: "RAG Asas", susunan: 2 },
+   169→  { id: "m24", courseId: "c8", tajuk: "Penyebaran Aplikasi", susunan: 3 },
+   170→];
+   171→
+   172→// Bank soalan (5-6 soalan bagi setiap kursus; indeks 0 = jawapan betul
+   173→// kemudian digemar semula supaya kedudukan jawapan betul berselerak).
+   174→const BANK_SOALAN = {
+   175→  c1: [
+   176→    ["Apakah maksud Kecerdasan Buatan (AI)?", ["Bidang yang membina sistem mampu melaksanakan tugasan memerlukan kecerdasan manusia", "Perisian pemprosesan perkataan", "Alat pengiraan kewangan", "Rangkaian media sosial"]],
+   177→    ["Yang manakah BUKAN contoh AI dalam kehidupan harian?", ["Kalkulator asas", "Penyaringan spam emel", "Pembantu maya seperti Siri", "Sistem cadangan filem"]],
+   178→    ["Kepanjangan singkatan LLM ialah?", ["Large Language Model", "Local Learning Machine", "Long Link Manager", "Logical Layer Model"]],
+   179→    ["Siapakah yang memperkenalkan istilah 'Artificial Intelligence' pada 1956?", ["John McCarthy", "Alan Turing", "Elon Musk", "Bill Gates"]],
+   180→    ["Pendekatan AI yang meniru neuron biologi dipanggil?", ["Rangkaian neural buatan", "Pengaturcaraan linear", "Pangkalan data berhubungan", "Pemprosesan batch"]],
+   181→    ["Sistem yang belajar daripada data untuk membuat ramalan dipanggil?", ["Pembelajaran mesin", "Sistem pengurusan kandungan", "Pemampat fail", "Pelayan web"]],
+   182→  ],
+   183→  c2: [
+   184→    ["Apakah maksud 'Pembelajaran Terselia' (Supervised Learning)?", ["Model belajar daripada data berlabel (jawapan diketahui)", "Model belajar tanpa sebarang label", "Model belajar melalui ganjaran dan hukuman", "Model menyalin data secara langsung"]],
+   185→    ["Pembelajaran Tanpa Terselia paling sesuai untuk?", ["Pengklusteran data tanpa label", "Meramal harga rumah", "Mengelas imej berlabel", "Menjawab soalan peperiksaan"]],
+   186→    ["Antara berikut, yang manakah kaedah penilaian model?", ["Matriks kekeliruan", "Senarai belanja", "Papan kekunci", "Pemacu kilat"]],
+   187→    ["Overfitting bermaksud?", ["Model terlalu padan dengan data latihan dan gagal menggeneralisasi", "Model terlalu mudah", "Model tidak mempunyai data", "Model dilatih terlalu lama sahaja"]],
+   188→    ["Algoritma k-NN digunakan untuk?", ["Pengelasan berdasarkan jiran terdekat", "Menyimpan fail", "Mengekstrak teks", "Memampatkan imej"]],
+   189→    ["Pembelajaran Pengukuhan (Reinforcement Learning) menggunakan?", ["Ganjaran dan hukuman", "Data berlabel sahaja", "Data tanpa label sahaja", "Tiada data langsung"]],
+   190→  ],
+   191→  c3: [
+   192→    ["Apakah itu Model Bahasa Besar (LLM)?", ["Model dilatih dengan teks berskala besar untuk memahami dan menjana bahasa", "Perisian hamparan", "Pelayan emel", "Pangkalan data imej"]],
+   193→    ["Prompt yang baik sepatutnya?", ["Jelas, spesifik dan memberi konteks", "Sangat pendek tanpa konteks", "Mengandungi banyak emoji", "Ditulis dalam bahasa ikod"]],
+   194→    ["'Hallucination' dalam AI generatif bermaksud?", ["Model menghasilkan maklumat palsu tetapi berbunyi munasabah", "Model terlalu perlahan", "Model terlalu tepat", "Model tidak boleh dijalankan"]],
+   195→    ["Teknik memberi beberapa contoh dalam prompt dipanggil?", ["Few-shot prompting", "Zero-shot prompting", "Overfitting", "Bootstrapping"]],
+   196→    ["Amalan terbaik berinteraksi dengan LLM ialah?", ["Mengulang dan memperhalusi prompt berdasarkan jawapan", "Bertanya sekali sahaja dan berputus asa", "Menghantar data sulit tanpa semakan", "Menggunakan prompt yang sama untuk semua tugasan"]],
+   197→    ["Model AI generatif yang menghasilkan teks dipanggil?", ["Penjana teks (text generator)", "Pemampat data", "Pemproses isyarat", "Pelayan teks"]],
+   198→  ],
+   199→  c4: [
+   200→    ["Pustaka Python untuk manipulasi data jadual ialah?", ["Pandas", "Pygame", "Flask", "Requests"]],
+   201→    ["NumPy digunakan untuk?", ["Pengiraan berangka tatasusunan", "Membina laman web", "Menghantar emel", "Merekabentuk UI"]],
+   202→    ["Fungsi Pandas untuk membaca fail CSV ialah?", ["read_csv()", "open_csv()", "load_table()", "import_csv()"]],
+   203→    ["Pustaka visualisasi popular dalam Python ialah?", ["Matplotlib", "NumPy", "Pillow", "SQLite"]],
+   204→    ["Struktur data Python yang boleh diubah (mutable) ialah?", ["Senarai (list)", "Rentetan (string)", "Tuples", "Nombor bulat"]],
+   205→    ["Jupyter Notebook digunakan untuk?", ["Analisis data interaktif dan dokumentasi kod", "Menyunting video", "Mengurus rangkaian", "Menghantar invois"]],
+   206→  ],
+   207→  c5: [
+   208→    ["Unit asas rangkaian neural dipanggil?", ["Perceptron", "Pixel", "Token", "Frame"]],
+   209→    ["Fungsi pengaktifan ReLU ditakrifkan sebagai?", ["max(0, x)", "1/(1+e^-x)", "sin(x)", "log(x)"]],
+   210→    ["CNN paling sesuai untuk?", ["Pengenalan imej", "Menganalisis muzik", "Menghantar mesej", "Menyimpan fail"]],
+   211→    ["Seni bina Transformer terkenal kerana?", ["Mekanisme perhatian (attention)", "Penggunaan disket", "Pengiraan manual", "Tiada latihan"]],
+   212→    ["Masalah 'gradient vanishing' dikaitkan dengan?", ["Rangkaian neural terlalu dalam", "Data terlalu kecil", "Ram terlalu banyak", "Pelayan terlalu perlahan"]],
+   213→    ["RNN paling sesuai untuk data?", ["Berjujuk (sequence)", "Imej pegun", "Jadual statik", "Bunyi berek"]],
+   214→  ],
+   215→  c6: [
+   216→    ["Akta perlindungan data peribadi utama di Malaysia ialah?", ["PDPA 2010", "Akta Kerja 1955", "Akta Pit 1989", "SOSMA 2012"]],
+   217→    ["Bias dalam AI boleh berlaku apabila?", ["Data latihan tidak mewakili semua kumpulan", "Model terlalu pantas", "Data disimpan dalam awan", "Model dibina dengan Python"]],
+   218→    ["Prinsip akauntabiliti AI bermaksud?", ["Manusia perlu bertanggungjawab atas keputusan AI", "AI bertanggungjawab sepenuhnya", "Tiada pihak bertanggungjawab", "Pengguna sahaja yang bertanggungjawab"]],
+   219→    ["Transparensi model AI bermaksud?", ["Keputusan model boleh dijelaskan", "Kod model mesti percuma", "Model mesti awam", "Data mesti diterbitkan"]],
+   220→    ["Keadilan (fairness) dalam AI diukur melalui?", ["Kesan model yang saksama ke atas semua kumpulan", "Kelajuan model", "Saiz model", "Harga model"]],
+   221→    ["Tadbir urus AI bertanggungjawab memerlukan?", ["Polisi, pemantauan dan semakan berkala", "Pembelian AI termahal", "Menghapuskan semua AI", "Mengautomasikan semua keputusan"]],
+   222→  ],
+   223→  c7: [
+   224→    ["Automasi tugasan pejabat dengan AI paling sesuai untuk?", ["Tugasan berulang dan berasaskan peraturan", "Keputusan strategik tertinggi tanpa semakan", "Tugasan rahsia tanpa kawalan", "Semua tugasan tanpa terkecuali"]],
+   225→    ["AI boleh membantu meringkaskan dokumen dengan?", ["Mengekstrak perkara penting dan menjana ringkasan", "Memadam dokumen", "Menyulitkan dokumen", "Menterjemah tanpa semakan automatik"]],
+   226→    ["Risiko menghantar data sulit ke AI awam ialah?", ["Kebocoran privasi data", "Fail menjadi lebih kecil", "Dokumen lebih kemas", "Emel lebih pantas"]],
+   227→    ["Cara paling selamat menggunakan AI dengan data sulit ialah?", ["Menggunakan tika AI dalaman yang diluluskan", "Menghantar semua data ke internet", "Mengabaikan privasi", "Menyalin data ke media sosial"]],
+   228→    ["Amalan terbaik menggunakan AI dalam e-mel ialah?", ["Menulis draf dan menyemak nada sebelum dihantar", "Menghantar tanpa membaca", "Menyalin bulat-bulat", "Menghapuskan semakan"]],
+   229→    ["Analitik dibantu AI membantu dengan?", ["Menemui corak data yang manusia mudah terlepas", "Menghapuskan keperluan data", "Menjamin keputusan", "Menggantikan pengurus"]],
+   230→  ],
+   231→  c8: [
+   232→    ["API LLM digunakan untuk?", ["Menghantar prompt dan menerima jawapan secara programatik", "Menghantar faks", "Menyimpan fail tempatan", "Mencetak dokumen"]],
+   233→    ["Kepanjangan RAG ialah?", ["Retrieval-Augmented Generation", "Rapid AI Gateway", "Random Algorithm Generator", "Real Analysis Grid"]],
+   234→    ["Kelebihan utama RAG ialah?", ["Menjawab berdasarkan dokumen sendiri dan mengurangkan halusinasi", "Menambah saiz model", "Mempercepat internet", "Memadam data"]],
+   235→    ["Kunci API (API key) perlu?", ["Disimpan dengan selamat dan tidak didedahkan di pelayan hadapan", "Dikongsi di media sosial", "Ditulis dalam kod hadapan", "Diwarisi kepada semua"]],
+   236→    ["Embedding dalam AI ialah?", ["Perwakilan vektor bagi teks", "Fail imej", "Jenis pemacu", "Bahasa pengaturcaraan"]],
+   237→    ["Penyebaran (deployment) aplikasi AI bermaksud?", ["Mengeluarkan aplikasi kepada pengguna sebenar", "Melatih model", "Memusnahkan model", "Menulis dokumentasi"]],
+   238→  ],
+   239→};
+   240→
+   241→// Komen ulasan (untuk reviews)
+   242→const KOMEN_ULASAN = [
+   243→  "Kursus yang sangat berguna dan mudah difahami. Jurulatih menjelaskan dengan contoh tempatan.",
+   244→  "Kandungan tersusun rapi. Saya dapat mengaplikasinya terus di tempat kerja.",
+   245→  "Sesi amali yang menarik. Bahan bantu mengajar lengkap.",
+   246→  "Baik, tetapi saya berharap lebih banyak kajian kes Malaysia.",
+   247→  "Penerangan jelas dan interaktif. Sangat disyorkan untuk pemula.",
+   248→  "Kuiz membantu saya mengukuhkan pemahaman. Terima kasih Al Amin!",
+   249→  "Tempoh kursus sesuai. Sesi Zoom berjalan lancar.",
+   250→  "Saya belajar banyak walaupun tiada latar belakang teknikal.",
+   251→];
+   252→
+   253→function buildSeed() {
+   254→  _seed = 42; // reset supaya deterministik
+   255→
+   256→  const db = {
+   257→    users: [],
+   258→    trainers: [],
+   259→    categories: [],
+   260→    courses: [],
+   261→    modules: [],
+   262→    lessons: [],
+   263→    materials: [],
+   264→    quizzes: [],
+   265→    questions: [],
+   266→    enrollments: [],
+   267→    progress: [],
+   268→    quizAttempts: [],
+   269→    sessions: [],
+   270→    attendance: [],
+   271→    reviews: [],
+   272→  };
+   273→
+   274→  // ---------- users ----------
+   275→  USERS_ADMIN.forEach((u, i) => {
+   276→    db.users.push({
+   277→      ...u,
+   278→      kataLaluan: KATA_LALUAN_DEMO,
+   279→      avatar: null,
+   280→      tarikhDaftar: i === 0 ? "2026-01-05" : i === 1 ? "2026-01-08" : "2026-01-12",
+   281→    });
+   282→  });
+   283→  NAMA_PESERTA.forEach(([id, nama, emel], i) => {
+   284→    db.users.push({
+   285→      id, nama, emel,
+   286→      kataLaluan: KATA_LALUAN_DEMO,
+   287→      peranan: "Peserta",
+   288→      avatar: null,
+   289→      status: "aktif",
+   290→      tarikhDaftar: `2026-01-${String(15 + (i % 15)).padStart(2, "0")}`,
+   291→    });
+   292→  });
+   293→
+   294→  // ---------- trainers & categories ----------
+   295→  db.trainers = TRAINERS.map((t) => ({ ...t, kepakaran: [...t.kepakaran] }));
+   296→  db.categories = CATEGORIES.map((c) => ({ ...c }));
+   297→  db.modules = MODULES.map((m) => ({ ...m }));
+   298→  db.courses = COURSES.map((c) => ({ ...c, gambar: null }));
+   299→
+   300→  // ---------- lessons per module ----------
+   301→  let lessonId = 1;
+   302→  for (const m of MODULES) {
+   303→    const templates = [
+   304→      { tajuk: `Pengenalan: ${m.tajuk}`, minit: 20 },
+   305→      { tajuk: `Konsep & teknik: ${m.tajuk}`, minit: 25 },
+   306→      { tajuk: `Amali & kajian kes: ${m.tajuk}`, minit: 30 },
+   307→    ];
+   308→    templates.forEach((t, i) => {
+   309→      db.lessons.push({
+   310→        id: `l${lessonId++}`,
+   311→        moduleId: m.id,
+   312→        tajuk: t.tajuk,
+   313→        tempohMinit: t.minit + int(-5, 5),
+   314→        susunan: i + 1,
+   315→        kandungan: `Dalam pelajaran "${t.tajuk}", anda akan memahami topik ${m.tajuk} secara berperingkat. Penerangan diberikan berserta contoh yang relevan dalam konteks Malaysia. Fokus utama pelajaran ini ialah penguasaan konsep sebelum meneruskan latihan amalan. Sila lengkapkan kuiz pada akhir modul untuk mengukuhkan pemahaman anda.`,
+   316→      });
+   317→    });
+   318→  }
+   319→
+   320→  // ---------- materials ----------
+   321→  const PDF_URL = "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf";
+   322→  const VIDEO_URL = "https://www.w3schools.com/html/mov_bbb.mp4";
+   323→  let matId = 1;
+   324→  const pautanBank = [
+   325→    ["Dokumentasi rasmi MDN", "https://developer.mozilla.org/"],
+   326→    ["Google AI untuk Semua", "https://ai.google/education"],
+   327→    ["Panduan PDPA Malaysia", "https://www.pdpa.gov.my"],
+   328→    ["Kertas kerja Etika AI UNESCO", "https://www.unesco.org/en/artificial-intelligence/recommendation-ethics"],
+   329→    ["Dokumentasi Pandas", "https://pandas.pydata.org/docs/"],
+   330→    ["Hugging Face Learning", "https://huggingface.co/learn"],
+   331→  ];
+   332→  for (const c of COURSES) {
+   333→    const mods = MODULES.filter((m) => m.courseId === c.id);
+   334→    // Slaid untuk modul 1 pelajaran 1
+   335→    db.materials.push({
+   336→      id: `b${matId++}`, lessonId: `l${(mods[0].id.slice(1) - 1) * 3 + 1}`, tajuk: `Slaid: ${mods[0].tajuk}`,
+   337→      jenis: "slaid", url: PDF_URL, saizKB: 1240, dimuatNaikOleh: c.trainerId, teks: null,
+   338→    });
+   339→    // Video untuk modul 1 pelajaran 2
+   340→    db.materials.push({
+   341→      id: `b${matId++}`, lessonId: `l${(mods[0].id.slice(1) - 1) * 3 + 2}`, tajuk: `Video: Demo ${mods[0].tajuk}`,
+   342→      jenis: "video", url: VIDEO_URL, saizKB: 9800, dimuatNaikOleh: c.trainerId, teks: null,
+   343→    });
+   344→    // Nota untuk modul 1 pelajaran 3
+   345→    db.materials.push({
+   346→      id: `b${matId++}`, lessonId: `l${(mods[0].id.slice(1) - 1) * 3 + 3}`, tajuk: `Nota ringkas: ${mods[0].tajuk}`,
+   347→      jenis: "nota", url: "", saizKB: 12, dimuatNaikOleh: c.trainerId,
+   348→      teks: `Nota ${mods[0].tajuk}: Ringkasan tiga perkara utama, contoh penggunaan di Malaysia, dan soalan refleksi untuk pelatih.`,
+   349→    });
+   350→    // PDF untuk modul 2 pelajaran 1
+   351→    db.materials.push({
+   352→      id: `b${matId++}`, lessonId: `l${(mods[1].id.slice(1) - 1) * 3 + 1}`, tajuk: `Nota PDF: ${mods[1].tajuk}`,
+   353→      jenis: "pdf", url: PDF_URL, saizKB: 860, dimuatNaikOleh: c.trainerId, teks: null,
+   354→    });
+   355→    // Pautan untuk modul 2 pelajaran 2
+   356→    const pl = pautanBank[(Number(c.id.slice(1)) - 1) % pautanBank.length];
+   357→    db.materials.push({
+   358→      id: `b${matId++}`, lessonId: `l${(mods[1].id.slice(1) - 1) * 3 + 2}`, tajuk: `Rujukan: ${pl[0]}`,
+   359→      jenis: "pautan", url: pl[1], saizKB: 0, dimuatNaikOleh: c.trainerId, teks: null,
+   360→    });
+   361→    // Nota tambahan untuk modul 3 pelajaran 1
+   362→    db.materials.push({
+   363→      id: `b${matId++}`, lessonId: `l${(mods[2].id.slice(1) - 1) * 3 + 1}`, tajuk: `Nota latihan: ${mods[2].tajuk}`,
+   364→      jenis: "nota", url: "", saizKB: 9, dimuatNaikOleh: c.trainerId,
+   365→      teks: `Latihan ${mods[2].tajuk}: Cuba selesaikan latihan diberi, kemudian bandingkan jawapan anda bersama rakan sekumpulan.`,
+   366→    });
+   367→  }
+   368→
+   369→  // ---------- quizzes & questions ----------
+   370→  let quizId = 1, qstId = 1;
+   371→  for (const m of MODULES) {
+   372→    const courseId = m.courseId;
+   373→    const bank = BANK_SOALAN[courseId];
+   374→    db.quizzes.push({
+   375→      id: `qz${quizId}`,
+   376→      moduleId: m.id,
+   377→      tajuk: `Kuiz: ${m.tajuk}`,
+   378→      markahLulus: 60,
+   379→      maksPercubaan: 3,
+   380→    });
+   381→    const startIdx = (Number(m.id.slice(1)) - 1) % 2; // mula pada indeks berbeza
+   382→    for (let k = 0; k < 5; k++) {
+   383→      const raw = bank[(startIdx + k) % bank.length];
+   384→      // kitar kedudukan jawapan betul supaya tidak sentiasa di tempat pertama
+   385→      const correctIdx = (k + Number(m.id.slice(1))) % 4;
+   386→      const pilihan = [...raw[1]];
+   387→      const betul = pilihan.shift();
+   388→      pilihan.splice(correctIdx, 0, betul);
+   389→      db.questions.push({
+   390→        id: `so${qstId++}`,
+   391→        quizId: `qz${quizId}`,
+   392→        soalan: raw[0],
+   393→        pilihan,
+   394→        jawapanBetul: correctIdx,
+   395→        markah: 1,
+   396→      });
+   397→    }
+   398→    quizId++;
+   399→  }
+   400→
+   401→  // ---------- enrollments ----------
+   402→  let enrId = 1;
+   403→  const kursusTerbit = ["c1", "c2", "c3", "c4", "c5", "c6", "c7"];
+   404→  const tarikhBase = new Date(2026, 5, 1); // Jun 2026
+   405→  function daftar(userId, courseId, tarikh) {
+   406→    const id = `e${enrId++}`;
+   407→    db.enrollments.push({
+   408→      id, userId, courseId, tarikhDaftar: tarikh, kemajuanPeratus: 0, status: "aktif",
+   409→    });
+   410→    return id;
+   411→  }
+   412→  // peserta demo (u3): 3 pendaftaran dengan kemajuan pertengahan
+   413→  daftar("u3", "c1", "2026-06-02");
+   414→  daftar("u3", "c3", "2026-06-15");
+   415→  daftar("u3", "c6", "2026-07-01");
+   416→
+   417→  const persenBank = [0, 0, 15, 30, 40, 50, 60, 75, 85, 100, 100];
+   418→  for (const [uid] of NAMA_PESERTA) {
+   419→    const bil = int(2, 3);
+   420→    const pilihan = [...kursusTerbit].sort(() => rnd() - 0.5).slice(0, bil);
+   421→    for (const cid of pilihan) {
+   422→      const d = new Date(tarikhBase);
+   423→      d.setDate(d.getDate() + int(0, 120));
+   424→      daftar(uid, cid, d.toISOString().slice(0, 10));
+   425→    }
+   426→  }
+   427→
+   428→  // ---------- progress + status selesai ----------
+   429→  const lessonsByCourse = {};
+   430→  for (const m of MODULES) {
+   431→    lessonsByCourse[m.courseId] = [
+   432→      ...(lessonsByCourse[m.courseId] || []),
+   433→      ...db.lessons.filter((l) => l.moduleId === m.id).sort((a, b) => a.susunan - b.susunan),
+   434→    ];
+   435→  }
+   436→  db.enrollments.forEach((e, idx) => {
+   437→    let pct = 0;
+   438→    if (e.userId === "u3") {
+   439→      pct = { c1: 45, c3: 35, c6: 65 }[e.courseId] ?? 40;
+   440→    } else {
+   441→      pct = persenBank[idx % persenBank.length];
+   442→    }
+   443→    e.kemajuanPeratus = pct;
+   444→    if (pct === 100) e.status = "selesai";
+   445→    const senarai = lessonsByCourse[e.courseId] || [];
+   446→    const bilSelesai = Math.round((pct / 100) * senarai.length);
+   447→    senarai.slice(0, bilSelesai).forEach((l, i) => {
+   448→      db.progress.push({
+   449→        id: `pg${db.progress.length + 1}`,
+   450→        enrollmentId: e.id,
+   451→        lessonId: l.id,
+   452→        selesai: true,
+   453→        tarikhSelesai: `2026-09-${String(5 + (i % 20)).padStart(2, "0")}`,
+   454→      });
+   455→    });
+   456→  });
+   457→
+   458→  // ---------- quizAttempts ----------
+   459→  let attId = 1;
+   460→  db.enrollments.forEach((e, idx) => {
+   461→    if (e.kemajuanPeratus <= 0) return;
+   462→    const mods = MODULES.filter((m) => m.courseId === e.courseId);
+   463→    const quiz = db.quizzes.find((q) => q.moduleId === mods[0].id);
+   464→    if (!quiz) return;
+   465→    if (e.userId === "u3") {
+   466→      db.quizAttempts.push({ id: `qa${attId++}`, userId: e.userId, quizId: quiz.id, markah: 80, lulus: true, tarikh: "2026-09-12" });
+   467→      return;
+   468→    }
+   469→    const markah = pick([40, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100]);
+   470→    db.quizAttempts.push({
+   471→      id: `qa${attId++}`,
+   472→      userId: e.userId,
+   473→      quizId: quiz.id,
+   474→      markah,
+   475→      lulus: markah >= 60,
+   476→      tarikh: `2026-10-${String(3 + (idx % 25)).padStart(2, "0")}`,
+   477→    });
+   478→    // sesetengah peserta mencuba kuiz kedua
+   479→    if (idx % 4 === 0) {
+   480→      const quiz2 = db.quizzes.find((q) => q.moduleId === mods[1].id);
+   481→      if (quiz2) {
+   482→        db.quizAttempts.push({
+   483→          id: `qa${attId++}`, userId: e.userId, quizId: quiz2.id,
+   484→          markah: pick([50, 65, 70, 85]), lulus: false, tarikh: "2026-10-28",
+   485→        });
+   486→        const last = db.quizAttempts[db.quizAttempts.length - 1];
+   487→        last.lulus = last.markah >= 60;
+   488→      }
+   489→    }
+   490→  });
+   491→
+   492→  // ---------- sessions ----------
+   493→  const lokasiBank = [
+   494→    "Bilik Latihan Al Amin, Kuala Lumpur",
+   495→    "Al Amin Hub, Shah Alam",
+   496→    "Zoom (atas talian)",
+   497→    "Pusat Latihan Al Amin, Johor Bahru",
+   498→  ];
+   499→  const sesiData = [
+   500→    ["s1", "c1", "2026-12-05", "09:00", "17:00", 30],
+   501→    ["s2", "c1", "2026-12-12", "09:00", "17:00", 30],
+   502→    ["s3", "c2", "2026-12-08", "09:00", "17:00", 25],
+   503→    ["s4", "c3", "2026-12-10", "14:00", "18:00", 20],
+   504→    ["s5", "c3", "2026-12-17", "09:00", "13:00", 20],
+   505→    ["s6", "c4", "2026-12-14", "09:00", "17:00", 20],
+   506→    ["s7", "c5", "2026-12-19", "09:00", "17:00", 15],
+   507→    ["s8", "c6", "2026-12-21", "09:00", "13:00", 40],
+   508→    ["s9", "c7", "2026-12-15", "09:00", "14:00", 30],
+   509→    ["s10", "c1", "2026-11-20", "09:00", "17:00", 30], // sesi lepas (dengan kehadiran)
+   510→  ];
+   511→  sesiData.forEach(([id, courseId, tarikh, mula, tamat, kapasiti], i) => {
+   512→    const course = db.courses.find((c) => c.id === courseId);
+   513→    db.sessions.push({
+   514→      id, courseId, trainerId: course.trainerId, tarikh, masaMula: mula, masaTamat: tamat,
+   515→      lokasi: lokasiBank[i % lokasiBank.length], kapasiti,
+   516→    });
+   517→  });
+   518→
+   519→  // ---------- attendance (sesi lepas s10) ----------
+   520→  const pesertaC1 = db.enrollments.filter((e) => e.courseId === "c1");
+   521→  pesertaC1.forEach((e, i) => {
+   522→    db.attendance.push({
+   523→      id: `hd${i + 1}`,
+   524→      sessionId: "s10",
+   525→      userId: e.userId,
+   526→      status: ["hadir", "hadir", "lewat", "tidak hadir"][i % 4],
+   527→    });
+   528→  });
+   529→
+   530→  // ---------- reviews ----------
+   531→  let revId = 1;
+   532→  for (const cid of kursusTerbit) {
+   533→    const enroll = db.enrollments.filter((e) => e.courseId === cid).slice(0, 4);
+   534→    enroll.forEach((e, i) => {
+   535→      db.reviews.push({
+   536→        id: `rv${revId++}`,
+   537→        courseId: cid,
+   538→        userId: e.userId,
+   539→        bintang: [5, 4, 4, 3, 5, 5][i % 6],
+   540→        komen: KOMEN_ULASAN[(Number(cid.slice(1)) + i) % KOMEN_ULASAN.length],
+   541→        tarikh: `2026-10-${String(10 + i).padStart(2, "0")}`,
+   542→      });
+   543→    });
+   544→  }
+   545→
+   546→  // ---------- Contoh penyiapan penuh (untuk demo sijil) ----------
+   547→  // u4 (Nurul Aisyah) menyempurnakan kursus c6 sepenuhnya berserta kuiz lulus.
+   548→  let enrSijil = db.enrollments.find((e) => e.userId === "u4" && e.courseId === "c6");
+   549→  if (!enrSijil) {
+   550→    enrSijil = {
+   551→      id: `e${enrId++}`,
+   552→      userId: "u4",
+   553→      courseId: "c6",
+   554→      tarikhDaftar: "2026-08-02",
+   555→      kemajuanPeratus: 0,
+   556→      status: "aktif",
+   557→    };
+   558→    db.enrollments.push(enrSijil);
+   559→  }
+   560→  enrSijil.kemajuanPeratus = 100;
+   561→  enrSijil.status = "selesai";
+   562→  db.progress = db.progress.filter((p) => p.enrollmentId !== enrSijil.id);
+   563→  (lessonsByCourse["c6"] || []).forEach((l, i) => {
+   564→    db.progress.push({
+   565→      id: `pg${db.progress.length + 1}`,
+   566→      enrollmentId: enrSijil.id,
+   567→      lessonId: l.id,
+   568→      selesai: true,
+   569→      tarikhSelesai: `2026-11-${String(2 + (i % 20)).padStart(2, "0")}`,
+   570→    });
+   571→  });
+   572→  db.quizAttempts = db.quizAttempts.filter((a) => a.userId !== "u4");
+   573→  MODULES.filter((m) => m.courseId === "c6").forEach((m) => {
+   574→    const quiz = db.quizzes.find((q) => q.moduleId === m.id);
+   575→    if (quiz) {
+   576→      db.quizAttempts.push({
+   577→        id: `qa${attId++}`,
+   578→        userId: "u4",
+   579→        quizId: quiz.id,
+   580→        markah: pick([85, 90, 100]),
+   581→        lulus: true,
+   582→        tarikh: "2026-11-25",
+   583→      });
+   584→    }
+   585→  });
+   586→
+   587→  return db;
+   588→}
+   589→
+   590→module.exports = { buildSeed, KATA_LALUAN_DEMO };
+   591→

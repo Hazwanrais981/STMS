@@ -5,6 +5,7 @@
   "description": "Sistem Pengurusan Jurulatih Ringkas (STMS) - Al Amin Malaysia",
   "scripts": {
     "dev": "next dev",
+    "build": "next build",
     "lint": "next lint",
     "start": "next start"
   },
